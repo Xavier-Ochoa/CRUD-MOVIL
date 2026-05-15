@@ -1,0 +1,71 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      {{ id ? 'Editar Videojuego' : 'Nuevo Videojuego' }}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Preview de imagen -->
+  <div style="display: flex; justify-content: center; margin-bottom: 16px;">
+    <div style="
+      width: 120px; height: 120px;
+      border-radius: 12px; overflow: hidden;
+      background: var(--ion-color-light);
+      display: flex; align-items: center;
+      justify-content: center; font-size: 48px;
+      border: 2px solid var(--ion-color-light-shade);">
+      <img
+        *ngIf="videojuego.imagen_url"
+        [src]="videojuego.imagen_url"
+        [alt]="videojuego.titulo"
+        style="width: 100%; height: 100%; object-fit: cover;"
+      />
+      <span *ngIf="!videojuego.imagen_url">🎮</span>
+    </div>
+  </div>
+
+  <ion-item>
+    <ion-label position="stacked">Título</ion-label>
+    <ion-input [(ngModel)]="videojuego.titulo"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Plataforma</ion-label>
+    <ion-input [(ngModel)]="videojuego.plataforma"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Precio</ion-label>
+    <ion-input type="number" [(ngModel)]="videojuego.precio"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Stock</ion-label>
+    <ion-input type="number" [(ngModel)]="videojuego.stock"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Categoría</ion-label>
+    <ion-input [(ngModel)]="videojuego.categoria"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">URL de Imagen</ion-label>
+    <ion-input
+      [(ngModel)]="videojuego.imagen_url"
+      placeholder="https://..."
+      type="url">
+    </ion-input>
+  </ion-item>
+
+  <ion-button
+    expand="block"
+    class="ion-margin-top"
+    (click)="guardar()">
+    Guardar
+  </ion-button>
+
+</ion-content>
